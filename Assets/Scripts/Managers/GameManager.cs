@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
 using Unity.XR.CoreUtils;
 
 public class GameManager : MonoBehaviour
@@ -10,26 +9,23 @@ public class GameManager : MonoBehaviour
     [SerializeField] private EnemySpawner enemySpawner;
     [SerializeField] private XROrigin xrOrigin;
 
-    [Header("UI References (Временные)")]
-    [SerializeField] private TextMeshProUGUI timerText;
-    [SerializeField] private GameObject gameOverPanel;
-
     [Header("Level Config")]
     [SerializeField] private LevelConfig levelConfig;
 
     [Header("Game Settings")]
-    [SerializeField] private float survivalTime = 180f; // Дефолт, если конфиг не привязан
+    [SerializeField] private float survivalTime = 180f;
 
     private float _currentTime;
     private bool _isGameActive = false;
 
     private void Start()
     {
-        // --- ПРИМЕНЯЕМ НАСТРОЙКИ ИЗ КОНФИГА ---
+        // Запоминаем, какую миссию мы играем, чтобы потом перезапустить её
+        PlayerPrefs.SetString("LastPlayedScene", SceneManager.GetActiveScene().name);
+
         if (levelConfig != null)
         {
             survivalTime = levelConfig.survivalTime;
-
             if (enemySpawner != null)
             {
                 enemySpawner.spawnAngle = levelConfig.spawnAngle;
@@ -37,11 +33,9 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        // Запускаем игру
         _currentTime = survivalTime;
         _isGameActive = true;
 
-        if (gameOverPanel != null) gameOverPanel.SetActive(false);
         if (enemySpawner != null) enemySpawner.enabled = true;
 
         if (cabinHealth != null)
@@ -54,13 +48,6 @@ public class GameManager : MonoBehaviour
 
         _currentTime -= Time.deltaTime;
 
-        if (timerText != null)
-        {
-            int minutes = Mathf.FloorToInt(_currentTime / 60f);
-            int seconds = Mathf.FloorToInt(_currentTime % 60f);
-            timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
-        }
-
         if (_currentTime <= 0f)
         {
             Victory();
@@ -72,12 +59,9 @@ public class GameManager : MonoBehaviour
         if (!_isGameActive) return;
         _isGameActive = false;
 
-        Debug.Log("[GameManager] ИГРА ОКОНЧЕНА. Вы проиграли.");
-
-        if (enemySpawner != null) enemySpawner.enabled = false;
-        if (gameOverPanel != null) gameOverPanel.SetActive(true);
-
-        if (xrOrigin != null) xrOrigin.enabled = false;
+        // Сохраняем поражение и грузим сцену результатов
+        PlayerPrefs.SetString("GameResult", "Defeat");
+        SceneManager.LoadScene("EndScreen");
     }
 
     private void Victory()
@@ -85,20 +69,8 @@ public class GameManager : MonoBehaviour
         if (!_isGameActive) return;
         _isGameActive = false;
 
-        Debug.Log("[GameManager] ПОБЕДА! Вы продержались!");
-
-        if (enemySpawner != null) enemySpawner.enabled = false;
-
-        if (gameOverPanel != null)
-        {
-            var text = gameOverPanel.GetComponentInChildren<TextMeshProUGUI>();
-            if (text != null) text.text = "ПОБЕДА!";
-            gameOverPanel.SetActive(true);
-        }
-    }
-
-    public void RestartGame()
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        // Сохраняем победу и грузим сцену результатов
+        PlayerPrefs.SetString("GameResult", "Victory");
+        SceneManager.LoadScene("EndScreen");
     }
 }
