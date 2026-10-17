@@ -1,0 +1,103 @@
+using FutuRIFT;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class CapsuleController : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private Transform capsulePivot;
+
+    [Header("UDP Connection")]
+    [SerializeField] private string ip = "127.0.0.1";
+    [SerializeField] private int udpPort = 50505;
+
+    [Header("Control Settings")]
+    [SerializeField] private float pitchSpeed = 30f;   // градусов в секунду
+    [SerializeField] private float rollSpeed = 30f;    // градусов в секунду
+    [SerializeField] private float smoothing = 6f;
+    [SerializeField] private float deadzone = 0.15f;
+
+
+    [Header("Limits (как у капсулы)")]
+    [SerializeField] private float pitchMin = -15f;
+    [SerializeField] private float pitchMax = 21f;
+    [SerializeField] private float rollLimit = 18f;
+
+    [Header("Debug")]
+    [SerializeField] private bool enableCapsule = false; // пока выключено, если нет эмулятора
+
+    private FutuRIFTController _controller;
+    private UdpSender _sender;
+    private InputAction _stickAction;
+
+    private float _targetPitch;
+    private float _targetRoll;
+    private float _currentPitch;
+    private float _currentRoll;
+    private float _recoilOffset = 0f;
+
+    private void Awake()
+    {
+        // Читаем левый стик
+        _stickAction = new InputAction(
+            "LeftStick",
+            InputActionType.Value,
+            "<XRController>{LeftHand}/primary2DAxis"
+        );
+        _stickAction.Enable();
+    }
+
+    private void Start()
+    {
+        if (!enableCapsule) return;
+
+        _sender = new UdpSender(ip, udpPort);
+        _controller = new FutuRIFTController(_sender);
+        _sender.Connect();
+        _controller.Start();
+    }
+
+    private void OnDestroy()
+    {
+        _stickAction?.Disable();
+        _stickAction?.Dispose();
+        if (_controller != null) _controller.Stop();
+        if (_sender != null) _sender.Disconnect();
+    }
+
+    public void AddRecoil(float amount)
+    {
+        _recoilOffset += amount;
+        _recoilOffset = Mathf.Clamp(_recoilOffset, -5f, 10f); // Не даём улететь
+    }
+
+    private void Update()
+    {
+        // Читаем левый стик
+        Vector2 input = _stickAction.ReadValue<Vector2>();
+        if (input.magnitude < deadzone) input = Vector2.zero;
+
+        // Вычисляем целевые углы
+        _targetRoll -= input.x * rollSpeed * Time.deltaTime;
+        _targetPitch += input.y * pitchSpeed * Time.deltaTime;
+
+        _targetRoll = Mathf.Clamp(_targetRoll, -rollLimit, rollLimit);
+        _targetPitch = Mathf.Clamp(_targetPitch, pitchMin, pitchMax);
+
+        _recoilOffset = Mathf.Lerp(_recoilOffset, 0f, Time.deltaTime * 5f);
+        // Сглаживание
+        _currentPitch = Mathf.Lerp(_currentPitch, _targetPitch + _recoilOffset, Time.deltaTime * smoothing);
+        _currentRoll = Mathf.Lerp(_currentRoll, _targetRoll, Time.deltaTime * smoothing);
+
+        // Визуальный наклон
+        if (capsulePivot != null)
+            capsulePivot.localRotation = Quaternion.Euler(_currentPitch, 0f, _currentRoll);
+
+        // Отправка на реальную капсулу
+        if (enableCapsule && _controller != null)
+        {
+            _controller.Pitch = _currentPitch;
+            _controller.Roll = _currentRoll;
+        }
+    }
+}
