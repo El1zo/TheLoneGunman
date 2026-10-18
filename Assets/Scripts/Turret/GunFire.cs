@@ -3,6 +3,10 @@ using UnityEngine.InputSystem;
 
 public class GunFire : MonoBehaviour
 {
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip shotSound;
+
     [Header("References")]
     [SerializeField] private Transform muzzlePoint;     // Точка вылета (конец ствола)
     [SerializeField] private CapsuleController capsule; // Для отдачи
@@ -59,6 +63,12 @@ public class GunFire : MonoBehaviour
 
     private void Fire()
     {
+        if (audioSource != null && shotSound != null)
+        {
+            // Случайный питч (высота звука), чтобы очередь не звучала монотонно
+            audioSource.pitch = Random.Range(0.9f, 1.1f);
+            audioSource.PlayOneShot(shotSound, 0.5f); // 0.5f - громкость
+        }
         if (muzzlePoint == null) return;
 
         Vector3 start = muzzlePoint.position;

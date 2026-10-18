@@ -87,27 +87,24 @@ public class EnemyAI : MonoBehaviour
 
     private IEnumerator FireBurst(Vector3 targetPos)
     {
-        // 1. Наносим урон ОДИН раз за залп
         var cabinHealth = FindObjectOfType<CabinHealth>();
+
+        // 1. Наносим урон ОДИН раз за залп
         if (cabinHealth != null)
         {
             cabinHealth.TakeDamage(damageAmount);
         }
 
-        // 2. Рисуем несколько лучей подряд
+        // 2. Рисуем лучи и играем звук 3 раза
         for (int i = 0; i < burstCount; i++)
         {
             Vector3 startPos = transform.position;
-
-            // Делаем небольшой разброс ВОКРУГ ТОЧКИ ПРИЦЕЛИВАНИЯ (максимум 1 метр)
-            // Это создаст эффект, что лучи летят в кабину, но немного в разные места
             Vector3 randomOffset = Random.insideUnitSphere * 1.2f;
             Vector3 randomizedTarget = targetPos + randomOffset;
 
             Vector3 dir = (randomizedTarget - startPos).normalized;
             Vector3 endPos = startPos + dir * 100f;
 
-            // Проверяем коллизии
             if (Physics.Raycast(startPos, dir, out RaycastHit hit, 100f))
             {
                 endPos = hit.point;
@@ -118,10 +115,23 @@ public class EnemyAI : MonoBehaviour
             _lineRenderer.SetPosition(1, endPos);
             _lineRenderer.enabled = true;
 
+            // ИГРАЕМ ЗВУК ПОПАДАНИЯ ПО КАБИНЕ ЗДЕСЬ
+            if (cabinHealth != null)
+            {
+                cabinHealth.PlayDamageSound();
+            }
+
             yield return new WaitForSeconds(0.05f);
             _lineRenderer.enabled = false;
 
             yield return new WaitForSeconds(burstDelay);
         }
+    }
+    // Добавь этот метод в класс EnemyAI
+    public void SetStats(float speed, float fireRate, float damage)
+    {
+        moveSpeed = speed;
+        this.fireRate = fireRate;
+        damageAmount = damage;
     }
 }

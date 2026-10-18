@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Mission1_Easy
   m_EditorClassIdentifier: Assembly-CSharp::LevelConfig
   survivalTime: 222
-  spawnAngle: 40
+  spawnAngle: 15
   spawnDistance: 80
-  enemySpeed: 15
+  enemySpeed: 10
   enemyFireRate: 3
   enemyDamage: 10

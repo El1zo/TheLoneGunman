@@ -31,6 +31,10 @@ public class GameManager : MonoBehaviour
                 enemySpawner.spawnAngle = levelConfig.spawnAngle;
                 enemySpawner.spawnDistance = levelConfig.spawnDistance;
             }
+
+            enemySpawner.enemySpeed = levelConfig.enemySpeed;
+            enemySpawner.enemyFireRate = levelConfig.enemyFireRate;
+            enemySpawner.enemyDamage = levelConfig.enemyDamage;
         }
 
         _currentTime = survivalTime;

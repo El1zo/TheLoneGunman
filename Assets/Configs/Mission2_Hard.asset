@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mission2_Hard
   m_EditorClassIdentifier: Assembly-CSharp::LevelConfig
   survivalTime: 242
-  spawnAngle: 40
+  spawnAngle: 20
   spawnDistance: 80
   enemySpeed: 20
   enemyFireRate: 3

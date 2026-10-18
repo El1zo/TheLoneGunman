@@ -3,6 +3,10 @@ using UnityEngine.Events;
 
 public class CabinHealth : MonoBehaviour
 {
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip damageSound;
+
     [Header("Health Settings")]
     [SerializeField] private float maxHealth = 100f;
 
@@ -26,6 +30,14 @@ public class CabinHealth : MonoBehaviour
         _currentHealth = maxHealth;
     }
 
+    public void PlayDamageSound()
+    {
+        if (audioSource != null && damageSound != null)
+        {
+            audioSource.pitch = Random.Range(0.9f, 1.1f); // Немного меняем тон для реализма
+            audioSource.PlayOneShot(damageSound, 1f);
+        }
+    }
     public void TakeDamage(float amount)
     {
         if (_currentHealth <= 0) return;
@@ -43,6 +55,11 @@ public class CabinHealth : MonoBehaviour
         }
 
         OnDamaged?.Invoke();
+
+        if (audioSource != null && damageSound != null)
+        {
+            audioSource.PlayOneShot(damageSound, 1f);
+        }
 
         if (_currentHealth <= 0)
         {
