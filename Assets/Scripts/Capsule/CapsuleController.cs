@@ -97,7 +97,38 @@ public class CapsuleController : MonoBehaviour
         if (enableCapsule && _controller != null)
         {
             _controller.Pitch = _currentPitch;
-            _controller.Roll = _currentRoll;
+            _controller.Roll = -_currentRoll;
         }
     }
+
+    public void ResetCapsuleSmoothly()
+    {
+        StartCoroutine(ResetRoutine());
+    }
+
+    private System.Collections.IEnumerator ResetRoutine()
+    {
+        float elapsed = 0;
+        float duration = 1.5f; // За 1.5 секунды плавно вернем в строй
+
+        float startPitch = _targetPitch;
+        float startRoll = _targetRoll;
+
+        // Плавно меняем целевые углы к дефолтным (-15 для pitch, 0 для roll)
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+
+            _targetPitch = Mathf.Lerp(startPitch, -15f, t); // -15 это дефолт капсулы
+            _targetRoll = Mathf.Lerp(startRoll, 0f, t);
+
+            yield return null;
+        }
+
+        _targetPitch = -15f;
+        _targetRoll = 0f;
+    }
+    public float GetCurrentPitch() => _currentPitch;
+    public float GetCurrentRoll() => _currentRoll;
 }

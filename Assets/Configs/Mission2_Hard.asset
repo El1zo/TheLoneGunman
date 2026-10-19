@@ -15,6 +15,6 @@ MonoBehaviour:
   survivalTime: 242
   spawnAngle: 20
   spawnDistance: 80
-  enemySpeed: 20
+  enemySpeed: 17
   enemyFireRate: 3
   enemyDamage: 15

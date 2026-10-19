@@ -3,6 +3,9 @@ using UnityEngine.InputSystem;
 
 public class GunFire : MonoBehaviour
 {
+    [Header("Visuals")]
+    [SerializeField] private Material tracerMaterial;
+
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip shotSound;
@@ -39,7 +42,7 @@ public class GunFire : MonoBehaviour
         _lineRenderer = gameObject.AddComponent<LineRenderer>();
         _lineRenderer.startWidth = 0.02f;
         _lineRenderer.endWidth = 0.01f;
-        _lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
+        _lineRenderer.material = new Material(Shader.Find("Legacy Shaders/Particles/Additive"));
         _lineRenderer.startColor = tracerColor;
         _lineRenderer.endColor = tracerColor;
         _lineRenderer.enabled = false;

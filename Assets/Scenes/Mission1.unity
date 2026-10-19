@@ -684,6 +684,7 @@ MonoBehaviour:
   xrOrigin: {fileID: 1887888080}
   levelConfig: {fileID: 11400000, guid: e11508fbbb0b8a44793fee7f1e22c036, type: 2}
   survivalTime: 60
+  capsuleController: {fileID: 1793356606}
 --- !u!4 &779574995
 Transform:
   m_ObjectHideFlags: 0
@@ -801,6 +802,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9022e6153dc5b624c9d2e2b1545d80bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunFire
+  tracerMaterial: {fileID: 0}
   audioSource: {fileID: 1671519435}
   shotSound: {fileID: 8300000, guid: 5949f2e254be42542ad1994e3fc873f0, type: 3}
   muzzlePoint: {fileID: 123705179}
@@ -961,7 +963,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CapsuleController
   capsulePivot: {fileID: 1058430203}
   ip: 127.0.0.1
-  udpPort: 50505
+  udpPort: 6065
   pitchSpeed: 30
   rollSpeed: 30
   smoothing: 6
@@ -969,7 +971,7 @@ MonoBehaviour:
   pitchMin: -15
   pitchMax: 21
   rollLimit: 18
-  enableCapsule: 0
+  enableCapsule: 1
 --- !u!4 &1793356607
 Transform:
   m_ObjectHideFlags: 0

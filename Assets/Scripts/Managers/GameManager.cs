@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Unity.XR.CoreUtils;
-
 public class GameManager : MonoBehaviour
 {
     [Header("References")]
@@ -14,6 +13,9 @@ public class GameManager : MonoBehaviour
 
     [Header("Game Settings")]
     [SerializeField] private float survivalTime = 180f;
+
+    [Header("References")]
+    [SerializeField] private CapsuleController capsuleController;
 
     private float _currentTime;
     private bool _isGameActive = false;
@@ -62,8 +64,13 @@ public class GameManager : MonoBehaviour
     {
         if (!_isGameActive) return;
         _isGameActive = false;
+        if (enemySpawner != null) enemySpawner.enabled = false;
 
-        // Сохраняем поражение и грузим сцену результатов
+        if (capsuleController != null)
+        {
+            PlayerPrefs.SetFloat("LastPitch", capsuleController.GetCurrentPitch());
+            PlayerPrefs.SetFloat("LastRoll", capsuleController.GetCurrentRoll());
+        }
         PlayerPrefs.SetString("GameResult", "Defeat");
         SceneManager.LoadScene("EndScreen");
     }
@@ -72,9 +79,15 @@ public class GameManager : MonoBehaviour
     {
         if (!_isGameActive) return;
         _isGameActive = false;
+        if (enemySpawner != null) enemySpawner.enabled = false;
 
-        // Сохраняем победу и грузим сцену результатов
+        if (capsuleController != null)
+        {
+            PlayerPrefs.SetFloat("LastPitch", capsuleController.GetCurrentPitch());
+            PlayerPrefs.SetFloat("LastRoll", capsuleController.GetCurrentRoll());
+        }
         PlayerPrefs.SetString("GameResult", "Victory");
         SceneManager.LoadScene("EndScreen");
     }
+    
 }

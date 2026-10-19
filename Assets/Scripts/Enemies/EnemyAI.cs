@@ -40,7 +40,7 @@ public class EnemyAI : MonoBehaviour
         _lineRenderer = gameObject.AddComponent<LineRenderer>();
         _lineRenderer.startWidth = 0.1f;
         _lineRenderer.endWidth = 0.1f;
-        _lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
+        _lineRenderer.material = new Material(Shader.Find("Legacy Shaders/Particles/Additive"));
         _lineRenderer.startColor = Color.red;
         _lineRenderer.endColor = Color.red;
         _lineRenderer.enabled = false;
