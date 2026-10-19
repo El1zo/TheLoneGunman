@@ -51,7 +51,7 @@ public class EnemySpawner : MonoBehaviour
         if (_timer <= 0f)
         {
             SpawnEnemy();
-            _timer = currentInterval;
+            _timer = currentInterval > 0 ? currentInterval : 2f;
         }
     }
 
@@ -62,7 +62,7 @@ public class EnemySpawner : MonoBehaviour
         float randomAngle = Random.Range(-spawnAngle, spawnAngle);
         Quaternion rotation = Quaternion.Euler(0f, randomAngle, 0f);
         Vector3 spawnDir = rotation * Vector3.forward;
-        float randomHeight = Random.Range(-10f, 30f);
+        float randomHeight = Random.Range(-20f, 20f);
         Vector3 spawnPos = transform.position + (spawnDir * spawnDistance) + (Vector3.up * randomHeight);
 
         GameObject prefabToSpawn = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
