@@ -695,7 +695,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 4f5e20a2ff82d3d4595a1a06336cc9f7, type: 3}
+  m_Resource: {fileID: 8300000, guid: ee4cd0720a7c462479b560a108341f83, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -1175,6 +1175,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndScreenManager
   resultText: {fileID: 718818186}
+  ip: 127.0.0.1
+  udpPort: 6065
+  enableCapsule: 1
 --- !u!1 &1483772404 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1670256624, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
