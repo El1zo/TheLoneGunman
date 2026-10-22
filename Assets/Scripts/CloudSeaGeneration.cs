@@ -9,8 +9,9 @@ public class CloudSeaGenerator : MonoBehaviour
     [SerializeField] private float seaHeight = -80f;
 
     [Header("Movement")]
-    [SerializeField] private float moveSpeed = 40f;     // Скорость полета
-    [SerializeField] private float resetDistance = 100f; // На каком расстоянии от игрока телепортировать обратно (по Z)
+    [SerializeField] private float moveSpeed = 40f;
+    [Tooltip("Дистанция по Z, после которой облако телепортируется назад. Должна быть примерно равна половине всего поля (gridSize * spacing / 2)")]
+    [SerializeField] private float resetDistance = 300f;
 
     private void Start()
     {
@@ -43,18 +44,16 @@ public class CloudSeaGenerator : MonoBehaviour
 
     private void Update()
     {
-        // Вычисляем половину размера поля (20 * 80 / 2 = 800)
-        float halfSize = (gridSize * spacing) / 2f;
-
         foreach (Transform cloud in transform)
         {
+            // Двигаем облако вперед (по оси Z)
             cloud.position += Vector3.forward * moveSpeed * Time.deltaTime;
 
-            // Если облако улетело вперед дальше, чем на 800 метров
-            if (cloud.position.z > halfSize)
+            // Если облако улетело вперед дальше, чем указано в resetDistance
+            if (cloud.position.z > resetDistance)
             {
-                // Телепортируем его на противоположный конец поля (на -800)
-                cloud.position = new Vector3(cloud.position.x, cloud.position.y, -halfSize);
+                // Телепортируем его на противоположный конец поля
+                cloud.position = new Vector3(cloud.position.x, cloud.position.y, -resetDistance);
             }
         }
     }
