@@ -96,7 +96,7 @@ public class CapsuleController : MonoBehaviour
         // Отправка на реальную капсулу
         if (enableCapsule && _controller != null)
         {
-            _controller.Pitch = _currentPitch;
+            _controller.Pitch = -_currentPitch;
             _controller.Roll = -_currentRoll;
         }
     }
