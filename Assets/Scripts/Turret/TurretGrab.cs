@@ -48,6 +48,7 @@ public class TurretGrab : MonoBehaviour
             if (dist < grabDistance)
             {
                 _isGrabbed = true;
+                if (HapticManager.Instance != null) HapticManager.Instance.PlayGrabTurret();
 
                 // Запоминаем позицию руки ОТНОСИТЕЛЬНО кабины (pivot.parent)
                 _grabStartHandLocalPos = pivot.parent.InverseTransformPoint(rightHand.position);

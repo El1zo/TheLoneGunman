@@ -94,7 +94,7 @@ public class GunFire : MonoBehaviour
         {
             end = start + direction * maxDistance;
         }
-
+        if (HapticManager.Instance != null) HapticManager.Instance.PlayGunFire();
         // Визуал трассера
         StartCoroutine(ShowTracer(start, end));
 

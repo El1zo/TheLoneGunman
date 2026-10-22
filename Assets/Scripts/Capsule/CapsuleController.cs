@@ -36,6 +36,8 @@ public class CapsuleController : MonoBehaviour
     private float _currentRoll;
     private float _recoilOffset = 0f;
 
+    private float _hapticTimer = 0f;
+    private float _hapticCooldown = 0.4f; // Вибрация будет срабатывать раз в 0.4 сек
     private void Awake()
     {
         // Читаем левый стик
@@ -76,6 +78,7 @@ public class CapsuleController : MonoBehaviour
         // Читаем левый стик
         Vector2 input = _stickAction.ReadValue<Vector2>();
         if (input.magnitude < deadzone) input = Vector2.zero;
+
 
         // Вычисляем целевые углы
         _targetRoll -= input.x * rollSpeed * Time.deltaTime;

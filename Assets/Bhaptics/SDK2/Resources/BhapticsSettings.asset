@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b3b9d9689fae93418e33472f9eccaa7, type: 3}
+  m_Name: BhapticsSettings
+  m_EditorClassIdentifier: Bhaptics.SDK2::Bhaptics.SDK2.BhapticsSettings
+  appName: TheLoneGunman
+  appId: 6ad9ed2b5d0addc5dc75ae50
+  apiKey: 535jEM23cO6e6mSDXNSu
+  lastDeployVersion: 1
+  eventData:
+  - durationMillis: 0
+    key: gunfire
+    description: 
+    isAudio: 0
+    updateTime: 1792667523741
+    positions: []
+  defaultDeploy: '{"status":true,"message":{"id":"6ad9ef8a5d0addc5dc75b32b","createTime":1792667530969,"name":"TheLoneGunman","creator":"iQhpL519p9bpVmcDwb806ZMat1m2","workspaceId":"6ad9ed2b5d0addc5dc75ae50","version":1,"disableValidation":false,"hapticMappings":[{"id":"6ad9ef8a5d0addc5dc75b32a","enable":true,"intensity":100,"key":"gunfire","category":"Default","description":"","updateTime":1792667523741,"tactFilePatterns":[],"audioFilePatterns":[],"eventTime":0,"actualPositions":[]}],"categoryOptions":["Default"],"description":""},"errorMessage":null,"timestamp":1792667543595,"code":200}'

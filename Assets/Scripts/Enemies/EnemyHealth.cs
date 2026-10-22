@@ -52,6 +52,7 @@ public class EnemyHealth : MonoBehaviour
             aSource.Play();
             Destroy(soundObj, 3f);
         }
+        if (HapticManager.Instance != null) HapticManager.Instance.PlayEnemyExplosion();
         // Удаляем врага
         Destroy(gameObject);
     }

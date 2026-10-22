@@ -44,6 +44,7 @@ public class GameManager : MonoBehaviour
 
         if (enemySpawner != null) enemySpawner.enabled = true;
 
+
         if (cabinHealth != null)
             cabinHealth.OnDestroyed.AddListener(GameOver);
     }
@@ -71,6 +72,10 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetFloat("LastPitch", capsuleController.GetCurrentPitch());
             PlayerPrefs.SetFloat("LastRoll", capsuleController.GetCurrentRoll());
         }
+
+        if (HapticManager.Instance != null) HapticManager.Instance.StopAllHaptics();
+        if (HapticManager.Instance != null) HapticManager.Instance.PlayDefeat();
+        
         PlayerPrefs.SetString("GameResult", "Defeat");
         SceneManager.LoadScene("EndScreen");
     }
@@ -86,6 +91,7 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetFloat("LastPitch", capsuleController.GetCurrentPitch());
             PlayerPrefs.SetFloat("LastRoll", capsuleController.GetCurrentRoll());
         }
+        if (HapticManager.Instance != null) HapticManager.Instance.StopAllHaptics();
         PlayerPrefs.SetString("GameResult", "Victory");
         SceneManager.LoadScene("EndScreen");
     }

@@ -24,7 +24,7 @@ public class CabinHealth : MonoBehaviour
 
     public float CurrentHealth => _currentHealth;
     public float MaxHealth => maxHealth;
-
+    private float _nextCriticalHapticTime = 0f;
     private void Start()
     {
         _currentHealth = maxHealth;
@@ -47,10 +47,25 @@ public class CabinHealth : MonoBehaviour
 
         Debug.Log($"[CabinHealth] Получен урон: {amount}. Осталось: {_currentHealth}/{maxHealth}");
 
+        // 1. Обычный паттерн получения урона
+        if (HapticManager.Instance != null)
+            HapticManager.Instance.PlayTakeDamage();
+
+        // 2. Проверка на критические повреждения (ХП меньше 30%)
+        if (_currentHealth <= maxHealth * 0.3f && _currentHealth > 0)
+        {
+            if (Time.time > _nextCriticalHapticTime)
+            {
+                if (HapticManager.Instance != null)
+                    HapticManager.Instance.PlayCriticalDamage(); // Вызываем наш 2-секундный эффект
+
+                _nextCriticalHapticTime = Time.time + 15f; // Кулдаун 15 секунд, чтобы не спамило
+            }
+        }
+
         // Физический отклик: толчок капсулы
         if (capsule != null)
         {
-            // Можно добавить рандомный толчок (пока просто используем отдачу)
             capsule.AddRecoil(Random.Range(-damageShakeAmount, damageShakeAmount));
         }
 
