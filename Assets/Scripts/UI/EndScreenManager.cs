@@ -42,14 +42,15 @@ public class EndScreenManager : MonoBehaviour
 
     private void Update()
     {
-        // Плавно выравниваем капсулу, пока игрок смотрит на этот экран
         if (enableCapsule && _controller != null)
         {
-            _currentPitch = Mathf.Lerp(_currentPitch, 15f, Time.deltaTime * 1.5f);
+            // Ведем и Pitch, и Roll к 0 (ровное положение)
+            _currentPitch = Mathf.Lerp(_currentPitch, 0f, Time.deltaTime * 1.5f);
             _currentRoll = Mathf.Lerp(_currentRoll, 0f, Time.deltaTime * 1.5f);
 
-            _controller.Pitch = -_currentPitch;
-            _controller.Roll = -_currentRoll;
+            // Отправляем без минуса (как ты и сделал ранее)
+            _controller.Pitch = _currentPitch;
+            _controller.Roll = _currentRoll;
         }
     }
 
