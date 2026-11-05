@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class GunFire : MonoBehaviour
 {
     [Header("Visuals")]
-    [SerializeField] private Material tracerMaterial;
+    [SerializeField] private Material tracerMaterial; // Сюда перетащи LaserMat_Yellow
 
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
@@ -23,7 +23,6 @@ public class GunFire : MonoBehaviour
 
     [Header("Tracer (Визуал)")]
     [SerializeField] private float tracerDuration = 0.05f;
-    [SerializeField] private Color tracerColor = Color.yellow;
 
     private InputAction _triggerAction;
     private float _nextFireTime;
@@ -40,11 +39,23 @@ public class GunFire : MonoBehaviour
 
         // Создаём LineRenderer для трассера
         _lineRenderer = gameObject.AddComponent<LineRenderer>();
-        _lineRenderer.startWidth = 0.02f;
+        _lineRenderer.startWidth = 0.05f;
         _lineRenderer.endWidth = 0.01f;
-        _lineRenderer.material = new Material(Shader.Find("Legacy Shaders/Particles/Additive"));
-        _lineRenderer.startColor = tracerColor;
-        _lineRenderer.endColor = tracerColor;
+
+        // ИСПОЛЬЗУЕМ МАТЕРИАЛ ИЗ ИНСПЕКТОРА
+        if (tracerMaterial != null)
+        {
+            _lineRenderer.material = tracerMaterial;
+        }
+        else
+        {
+            Debug.LogError("Материал для лазера (Tracer Material) не привязан в инспекторе!");
+        }
+
+        // ДЕЛАЕМ ЦВЕТ БЕЛЫМ, чтобы не затемнять HDR-материал
+        _lineRenderer.startColor = Color.white;
+        _lineRenderer.endColor = Color.white;
+
         _lineRenderer.enabled = false;
     }
 
@@ -85,16 +96,17 @@ public class GunFire : MonoBehaviour
             EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
             if (enemy != null)
             {
-                enemy.TakeDamage(25f); // 20 урона за выстрел
+                enemy.TakeDamage(25f); // 25 урона за выстрел
             }
             Debug.Log($"[GunFire] Попадание в {hit.collider.name}");
-            
         }
         else
         {
             end = start + direction * maxDistance;
         }
+
         if (HapticManager.Instance != null) HapticManager.Instance.PlayGunFire();
+
         // Визуал трассера
         StartCoroutine(ShowTracer(start, end));
 

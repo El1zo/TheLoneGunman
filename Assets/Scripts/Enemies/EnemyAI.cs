@@ -27,6 +27,10 @@ public class EnemyAI : MonoBehaviour
     [Header("Tracer")]
     [SerializeField] private float tracerDuration = 0.1f;
 
+    // ВОТ ЭТО ПОЛЕ МЫ ДОБАВИЛИ
+    [Header("Visuals")]
+    [SerializeField] private Material enemyLaserMaterial;
+
     private Transform _target;
     private LineRenderer _lineRenderer;
     private float _nextFireTime;
@@ -39,10 +43,22 @@ public class EnemyAI : MonoBehaviour
 
         _lineRenderer = gameObject.AddComponent<LineRenderer>();
         _lineRenderer.startWidth = 0.1f;
-        _lineRenderer.endWidth = 0.1f;
-        _lineRenderer.material = new Material(Shader.Find("Legacy Shaders/Particles/Additive"));
-        _lineRenderer.startColor = Color.red;
-        _lineRenderer.endColor = Color.red;
+        _lineRenderer.endWidth = 0.02f;
+
+        // ИСПОЛЬЗУЕМ МАТЕРИАЛ ИЗ ИНСПЕКТОРА
+        if (enemyLaserMaterial != null)
+        {
+            _lineRenderer.material = enemyLaserMaterial;
+        }
+        else
+        {
+            // Если материал не привязан, используем дефолтный (чтобы не было розового)
+            _lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
+            Color hdrRed = Color.red * 5f;
+            _lineRenderer.startColor = hdrRed;
+            _lineRenderer.endColor = hdrRed;
+        }
+
         _lineRenderer.enabled = false;
     }
 
@@ -127,7 +143,7 @@ public class EnemyAI : MonoBehaviour
             yield return new WaitForSeconds(burstDelay);
         }
     }
-    
+
     public void SetStats(float speed, float fireRate, float damage)
     {
         moveSpeed = speed;

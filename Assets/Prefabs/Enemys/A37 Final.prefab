@@ -20,6 +20,10 @@ PrefabInstance:
       propertyPath: explosionEffect
       value: 
       objectReference: {fileID: 7567976222130464872, guid: c936dbbda51c5204991ef2178a04113e, type: 3}
+    - target: {fileID: 4421806288544217452, guid: 58cad7ffde2050d4ebb8ec58b65303bf, type: 3}
+      propertyPath: enemyLaserMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 2691094a14da63f438642e894d75a684, type: 2}
     - target: {fileID: 6297317091716947868, guid: 58cad7ffde2050d4ebb8ec58b65303bf, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

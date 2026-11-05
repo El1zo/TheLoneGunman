@@ -139,6 +139,7 @@ MonoBehaviour:
   burstCount: 4
   burstDelay: 0.08
   tracerDuration: 0.1
+  enemyLaserMaterial: {fileID: 2100000, guid: 2691094a14da63f438642e894d75a684, type: 2}
 --- !u!114 &1423055373179261566
 MonoBehaviour:
   m_ObjectHideFlags: 0

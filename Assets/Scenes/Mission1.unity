@@ -15,7 +15,7 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.53333336, g: 0.67058825, b: 0.9176471, a: 1}
+  m_FogColor: {r: 0.6313726, g: 0.7176471, b: 0.94117653, a: 1}
   m_FogMode: 3
   m_FogDensity: 0.005
   m_LinearFogStart: 50
@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: ffc3a9d3f7f268342a2c9c443f397b52, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: a1bf83b54df97e947ba1aa8ea4d70e9a, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -562,6 +562,10 @@ PrefabInstance:
       propertyPath: m_NearFarEnableTeleportDuringNearInteraction
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7272110783782217534, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8748500131873809389, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -902,7 +906,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 2d86739bcd3efd549a999d44c076250e, type: 2}
+  sharedProfile: {fileID: 11400000, guid: b449d232a92d0ea45bb9e2323ecf0450, type: 2}
 --- !u!4 &801657908
 Transform:
   m_ObjectHideFlags: 0
@@ -1177,7 +1181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9022e6153dc5b624c9d2e2b1545d80bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunFire
-  tracerMaterial: {fileID: 0}
+  tracerMaterial: {fileID: 2100000, guid: ac3ebeecea21f6e4c8e0bc34c13bd294, type: 2}
   audioSource: {fileID: 1671519435}
   shotSound: {fileID: 8300000, guid: 5949f2e254be42542ad1994e3fc873f0, type: 3}
   muzzlePoint: {fileID: 123705179}
@@ -1186,7 +1190,6 @@ MonoBehaviour:
   maxDistance: 100
   recoilKick: 2
   tracerDuration: 0.05
-  tracerColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!114 &1671519434
 MonoBehaviour:
   m_ObjectHideFlags: 0
