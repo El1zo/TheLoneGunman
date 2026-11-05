@@ -12,7 +12,7 @@ public class HapticManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    // --- Базовые события (одиночные) ---
+    //Базовые события (одиночные)
     public void PlayGunFire() => BhapticsLibrary.Play("gunfire", 0, 1, 1, 0, 0);
 
     public void PlayTakeDamage()
@@ -26,10 +26,8 @@ public class HapticManager : MonoBehaviour
     public void PlayGrabTurret() => BhapticsLibrary.Play("grabturret", 0, 1, 1, 0, 0);
     public void PlayDefeat() => BhapticsLibrary.Play("defeat", 0, 1, 1, 0, 0);
 
-    // --- Зацикленные события (Турбулентность) ---
-    // Было StartCapsuleMovement, стало PlayCapsuleMovement (одиночный вызов)
-    // Переименовали для логики игры
-    public void PlayCriticalDamage()
+    // --- Зацикленные события ---
+        public void PlayCriticalDamage()
     {
         Debug.Log("[Haptics] Критические повреждения самолета!");
         BhapticsLibrary.Play("capsulemovement", 0, 1, 1, 0, 0);

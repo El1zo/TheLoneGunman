@@ -16,12 +16,12 @@ public class TurretGrab : MonoBehaviour
     [SerializeField] private float pitchMax = 20f;
 
     [Header("Auto-Release")]
-    [SerializeField] private float maxStretchDistance = 0.4f;
+    [SerializeField] private float maxStretchDistance = 0.7f;
 
     private InputAction _gripAction;
     private bool _isGrabbed;
 
-    // ТЕПЕРЬ МЫ ХРАНИМ ЛОКАЛЬНУЮ ПОЗИЦИЮ
+    //РАНИМ ЛОКАЛЬНУЮ ПОЗИЦИЮ
     private Vector3 _grabStartHandLocalPos;
     private float _grabStartYaw;
     private float _grabStartPitch;
@@ -78,7 +78,7 @@ public class TurretGrab : MonoBehaviour
             // Считаем текущую позицию руки ОТНОСИТЕЛЬНО кабины
             Vector3 currentHandLocalPos = pivot.parent.InverseTransformPoint(rightHand.position);
 
-            // Дельта теперь считается в локальном пространстве кабины. 
+            // Дельта считается в локальном пространстве кабины. 
             // Если кабина наклонилась, а рука нет - дельта будет 0.
             Vector3 localDelta = currentHandLocalPos - _grabStartHandLocalPos;
 

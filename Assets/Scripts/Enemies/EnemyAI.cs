@@ -127,7 +127,7 @@ public class EnemyAI : MonoBehaviour
             yield return new WaitForSeconds(burstDelay);
         }
     }
-    // Добавь этот метод в класс EnemyAI
+    
     public void SetStats(float speed, float fireRate, float damage)
     {
         moveSpeed = speed;

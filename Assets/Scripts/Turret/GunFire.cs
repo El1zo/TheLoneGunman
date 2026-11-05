@@ -88,7 +88,7 @@ public class GunFire : MonoBehaviour
                 enemy.TakeDamage(25f); // 20 урона за выстрел
             }
             Debug.Log($"[GunFire] Попадание в {hit.collider.name}");
-            // Позже здесь будет урон врагу
+            
         }
         else
         {

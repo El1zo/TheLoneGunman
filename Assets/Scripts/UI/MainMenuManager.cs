@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuManager : MonoBehaviour
 {
-    // Эти методы мы привяжем к кнопкам
+    // Эти методы мы привязаны к кнопкам в меню
     public void StartMission1()
     {
         SceneManager.LoadScene("Mission1");

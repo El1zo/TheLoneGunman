@@ -30,7 +30,7 @@ public class EnemyHealth : MonoBehaviour
     {
         Debug.Log("[Enemy] Уничтожен!");
 
-        // Спавн взрыва (если прикрепили)
+        // Спавн взрыва
         if (explosionEffect != null)
             Instantiate(explosionEffect, transform.position, Quaternion.identity);
 
@@ -43,7 +43,7 @@ public class EnemyHealth : MonoBehaviour
             aSource.clip = explosionSound;
             aSource.spatialBlend = 1f; // 3D звук
 
-            // --- ВОТ ЭТИ НАСТРОЙКИ СДЕЛАЮТ ЕГО ГРОМКИМ ---
+            //НАСТРОЙКИ ЗВУКА
             aSource.minDistance = 15f;  // Звук не будет затухать в радиусе 15 метров
             aSource.maxDistance = 300f; // Звук слышно на всей карте
             aSource.rolloffMode = AudioRolloffMode.Linear; // Плавное затухание, а не резкое

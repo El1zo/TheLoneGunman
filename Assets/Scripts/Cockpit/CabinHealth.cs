@@ -86,6 +86,6 @@ public class CabinHealth : MonoBehaviour
     {
         Debug.Log("[CabinHealth] Кабина уничтожена!");
         OnDestroyed?.Invoke();
-        // Здесь позже будет логика окончания игры (Game Over)
+        
     }
 }

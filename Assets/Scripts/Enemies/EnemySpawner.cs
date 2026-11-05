@@ -22,9 +22,9 @@ public class EnemySpawner : MonoBehaviour
     public float spawnAngle = 15f;
 
     [Header("Enemy Stats (из конфига)")]
-    public float enemySpeed = 20f;      // Добавили
-    public float enemyFireRate = 3f;    // Добавили
-    public float enemyDamage = 10f;     // Добавили
+    public float enemySpeed = 20f;      
+    public float enemyFireRate = 3f;    
+    public float enemyDamage = 10f;     
 
     [Header("Phases (Фазы)")]
     public SpawnPhase[] phases;
